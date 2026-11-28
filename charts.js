@@ -50,6 +50,7 @@ const TREND_DATA = {
     { key: "gpt-5.5",  name: "GPT-5.5",  date: "2026-04-23", l1: 0.466, corr: 0.176, corr_lo: 0.141, corr_hi: 0.212, pred_top: 0.220, pred_mid: 10.480, pred_bot: 0.406 },
     { key: "gpt-5.6-sol",  name: "GPT-5.6 Sol",  date: "2026-07-09", l1: 0.497, corr: 0.172, corr_lo: 0.138, corr_hi: 0.206, pred_top: 0.300, pred_mid: 21.529, pred_bot: 0.373 },
     { key: "gpt-6-astra",  name: "GPT-6 Astra",  date: "2026-09-03", l1: 0.915, corr: 0.174, corr_lo: 0.140, corr_hi: 0.206, pred_top: 0.462, pred_mid: 30.448, pred_bot: 0.526 },
+    { key: "gpt-6.2-astra",  name: "GPT-6.2 Astra",  date: "2026-11-17", l1: 0.321, corr: 0.202, corr_lo: 0.168, corr_hi: 0.237, pred_top: 0.491, pred_mid: 21.084, pred_bot: 0.615 },
   ],
   gemini: [
     { key: "gemini-4-argon",  name: "Gemini 4 Argon",  date: "2026-10-13", l1: 0.250, corr: 0.264, corr_lo: 0.231, corr_hi: 0.295, pred_top: 0.399, pred_mid: 15.621, pred_bot: 0.264 },
@@ -120,13 +121,13 @@ function easeOutCubic(t) {
 const FIG_DATA = {
   human_hist: [11.4586, 25.3444, 31.0956, 24.2510, 7.8504],
   models: {
-    "all":  { hist: [0.45, 23.56, 54.2, 20.77, 1.02],
+    "all":  { hist: [0.45, 22.16, 53.95, 22.2, 1.23],
                     heatmap: [
-                      [0.21, 4.68, 5.58, 1.18, 0.05],
-                      [0.18, 8.15, 13.61, 3.5, 0.13],
-                      [0.08, 6.04, 18.29, 6.76, 0.18],
-                      [0.05, 3.63, 13.43, 6.58, 0.28],
-                      [0.0, 0.9, 3.32, 2.75, 0.44],
+                      [0.21, 4.37, 5.84, 1.23, 0.05],
+                      [0.18, 7.74, 13.5, 4.01, 0.13],
+                      [0.08, 5.76, 18.0, 7.23, 0.28],
+                      [0.05, 3.55, 12.94, 7.1, 0.33],
+                      [0.0, 0.75, 3.37, 2.8, 0.49],
                     ] },
     "fable-5":   { hist: [4.68, 39.68, 33.03, 20.64, 1.97],
                     heatmap: [
@@ -232,6 +233,14 @@ const FIG_DATA = {
                       [0.0, 0.39, 4.45, 17.95, 1.18],
                       [0.0, 0.1, 0.95, 5.63, 0.72],
                     ] },
+    "gpt-6.2-astra":  { hist: [1.27, 25.47, 44.8, 26.41, 2.05],
+                    heatmap: [
+                      [0.46, 4.42, 4.55, 2.13, 0.13],
+                      [0.44, 8.28, 11.16, 5.38, 0.31],
+                      [0.23, 7.23, 15.07, 8.31, 0.51],
+                      [0.28, 4.53, 10.88, 7.77, 0.51],
+                      [0.08, 0.95, 3.14, 2.65, 0.59],
+                    ] },
     "gemini-4-argon":  { hist: [13.68, 33.54, 23.3, 26.33, 3.15],
                     heatmap: [
                       [3.24, 4.84, 1.59, 1.88, 0.15],
@@ -263,6 +272,7 @@ const MODEL_LABELS = {
   "opus-4.7": "Anthropic Opus 4.7",
   "opus-4.6": "Anthropic Opus 4.6",
   "opus-4.5": "Anthropic Opus 4.5",
+  "gpt-6.2-astra": "OpenAI GPT-6.2 Astra",
   "gpt-6-astra": "OpenAI GPT-6 Astra",
   "gpt-5.6-sol": "OpenAI GPT-5.6 Sol",
   "gpt-5.5":  "OpenAI GPT-5.5",
@@ -284,6 +294,7 @@ const MODEL_RELEASE_DATES = {
   "opus-4.7": "2026-04-16",
   "opus-4.6": "2026-02-05",
   "opus-4.5": "2025-11-24",
+  "gpt-6.2-astra": "2026-11-17",
   "gpt-6-astra": "2026-09-03",
   "gpt-5.6-sol": "2026-07-09",
   "gpt-5.5":  "2026-04-23",
@@ -302,6 +313,7 @@ const MODEL_RUN_DATES = {
   "opus-4.7": "2026-05-02",
   "opus-4.6": "2026-05-02",
   "opus-4.5": "2026-05-02",
+  "gpt-6.2-astra": "2026-11-26",
   "gpt-6-astra": "2026-09-06",
   "gpt-5.6-sol": "2026-07-10",
   "gpt-5.5":  "2026-05-02",
