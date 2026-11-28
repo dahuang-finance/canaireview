@@ -15,11 +15,16 @@
 // Trend data. l1 = L1 distributional distance to pooled human reference.
 // corr = Pearson r between AI score and a single randomly chosen human
 // reviewer (one paper contributes both (ai, h1) and (ai, h2) rows).
-// corr_lo / corr_hi = 95% paper-clustered bootstrap CI (2000 reps).
-// All numbers from code/analysis/compute_ai_vs_single_human_raw.py
-// output on raw 2-reviewer sample (no pure-fit comment classifier
+// corr_lo / corr_hi = 95% paper-clustered bootstrap CI. For the thirteen
+// models in the paper they are the paper's intervals (2,000 draws,
+// claude_code/website_ci_from_paper_20261128.py); for the website-only
+// models (Opus 5.5 and the Gemini models) 1,000 draws, seed 20260906.
+// Every row was rebuilt on 2026-11-27 by
+// claude_code/rebuild_website_20261127.py. The point estimates equal
+// code/analysis/compute_ai_vs_single_human_raw.py's on the raw
+// 2-reviewer sample (no pure-fit comment classifier
 // applied — consistent with the website's "no written comment" claim).
-// n ranges from 1,799 to 1,946 papers depending on the model.
+// n ranges from 1,863 to 1,940 papers depending on the model.
 // Release dates verified via vendor announcements (Nov 2025 - Nov 2026).
 // pred_top, pred_mid = |β_H|/|β_AI| in the top-tail and middle score
 // regions, computed from each model's Poisson PML citation regression.
@@ -35,25 +40,26 @@
 // cleaned_master_*.dta human reference, N=4,573 paper-reviewer scores).
 const TREND_DATA = {
   opus: [
-    { key: "opus-4.5", name: "Opus 4.5", date: "2025-11-24", l1: 0.836, corr: 0.187, corr_lo: 0.155, corr_hi: 0.221, pred_top: 0.244, pred_mid: 4.051, pred_bot: 0.548 },
-    { key: "opus-4.6", name: "Opus 4.6", date: "2026-02-05", l1: 0.666, corr: 0.208, corr_lo: 0.175, corr_hi: 0.243, pred_top: 0.441, pred_mid: 4.634, pred_bot: 0.462 },
-    { key: "opus-4.7", name: "Opus 4.7", date: "2026-04-16", l1: 0.431, corr: 0.256, corr_lo: 0.223, corr_hi: 0.289, pred_top: 0.740, pred_mid: 11.579, pred_bot: 0.300 },
-    { key: "opus-4.8", name: "Opus 4.8", date: "2026-05-28", l1: 0.463, corr: 0.232, corr_lo: 0.198, corr_hi: 0.265, pred_top: 0.623, pred_mid: 20.794, pred_bot: 0.276 },
-    { key: "fable-5",  name: "Fable 5",  date: "2026-06-09", l1: 0.327, corr: 0.291, corr_lo: 0.257, corr_hi: 0.322, pred_top: 0.549, pred_mid: 24.277, pred_bot: 0.758 },
-    { key: "fable-5.1",  name: "Fable 5.1",  date: "2026-09-01", l1: 0.531, corr: 0.269, corr_lo: 0.236, corr_hi: 0.301, pred_top: 0.825, pred_mid: 9.756, pred_bot: 0.643 },
-    { key: "opus-5.5",  name: "Opus 5.5",  date: "2026-09-22", l1: 0.572, corr: 0.257, corr_lo: 0.224, corr_hi: 0.288, pred_top: 0.538, pred_mid: 7.453, pred_bot: 0.566 },
-    { key: "fable-5.2",  name: "Fable 5.2",  date: "2026-11-09", l1: 0.472, corr: 0.290, corr_lo: 0.260, corr_hi: 0.320, pred_top: 0.751, pred_mid: 4.472, pred_bot: 0.544 },
+    { key: "opus-4.5", name: "Opus 4.5", date: "2025-11-24", l1: 0.837, corr: 0.186, corr_lo: 0.152, corr_hi: 0.222, pred_top: 0.366, pred_mid: 1.642, pred_bot: 0.648 },
+    { key: "opus-4.6", name: "Opus 4.6", date: "2026-02-05", l1: 0.667, corr: 0.207, corr_lo: 0.173, corr_hi: 0.242, pred_top: 0.250, pred_mid: 3.925, pred_bot: 0.599 },
+    { key: "opus-4.7", name: "Opus 4.7", date: "2026-04-16", l1: 0.433, corr: 0.255, corr_lo: 0.224, corr_hi: 0.287, pred_top: 0.760, pred_mid: 9.906, pred_bot: 0.374 },
+    { key: "opus-4.8", name: "Opus 4.8", date: "2026-05-28", l1: 0.463, corr: 0.231, corr_lo: 0.199, corr_hi: 0.264, pred_top: 0.551, pred_mid: 15.197, pred_bot: 0.401 },
+    { key: "fable-5",  name: "Fable 5",  date: "2026-06-09", l1: 0.327, corr: 0.291, corr_lo: 0.259, corr_hi: 0.324, pred_top: 0.388, pred_mid: 24.123, pred_bot: 1.043 },
+    { key: "fable-5.1",  name: "Fable 5.1",  date: "2026-09-01", l1: 0.531, corr: 0.268, corr_lo: 0.237, corr_hi: 0.299, pred_top: 0.844, pred_mid: 12.347, pred_bot: 0.935 },
+    { key: "opus-5.5",  name: "Opus 5.5",  date: "2026-09-22", l1: 0.572, corr: 0.257, corr_lo: 0.224, corr_hi: 0.288, pred_top: 0.425, pred_mid: 8.280, pred_bot: 0.896 },
+    { key: "fable-5.2",  name: "Fable 5.2",  date: "2026-11-09", l1: 0.471, corr: 0.290, corr_lo: 0.259, corr_hi: 0.322, pred_top: 0.658, pred_mid: 4.965, pred_bot: 0.787 },
   ],
   gpt: [
-    { key: "gpt-5.1",  name: "GPT-5.1",  date: "2025-11-12", l1: 0.938, corr: 0.112, corr_lo: 0.076, corr_hi: 0.148, pred_top: 0.339, pred_mid: 1.452, pred_bot: 0.693 },
-    { key: "gpt-5.4",  name: "GPT-5.4",  date: "2026-03-05", l1: 0.751, corr: 0.166, corr_lo: 0.131, corr_hi: 0.201, pred_top: 0.041, pred_mid: 2.689, pred_bot: 0.943 },
-    { key: "gpt-5.5",  name: "GPT-5.5",  date: "2026-04-23", l1: 0.466, corr: 0.176, corr_lo: 0.141, corr_hi: 0.212, pred_top: 0.220, pred_mid: 10.480, pred_bot: 0.406 },
-    { key: "gpt-5.6-sol",  name: "GPT-5.6 Sol",  date: "2026-07-09", l1: 0.497, corr: 0.172, corr_lo: 0.138, corr_hi: 0.206, pred_top: 0.300, pred_mid: 21.529, pred_bot: 0.373 },
-    { key: "gpt-6-astra",  name: "GPT-6 Astra",  date: "2026-09-03", l1: 0.915, corr: 0.174, corr_lo: 0.140, corr_hi: 0.206, pred_top: 0.462, pred_mid: 30.448, pred_bot: 0.526 },
+    { key: "gpt-5.1",  name: "GPT-5.1",  date: "2025-11-12", l1: 0.938, corr: 0.111, corr_lo: 0.074, corr_hi: 0.147, pred_top: 0.151, pred_mid: 1.442, pred_bot: 0.612 },
+    { key: "gpt-5.4",  name: "GPT-5.4",  date: "2026-03-05", l1: 0.753, corr: 0.165, corr_lo: 0.131, corr_hi: 0.200, pred_top: 0.028, pred_mid: 1.431, pred_bot: 1.147 },
+    { key: "gpt-5.5",  name: "GPT-5.5",  date: "2026-04-23", l1: 0.467, corr: 0.175, corr_lo: 0.141, corr_hi: 0.211, pred_top: 0.155, pred_mid: 10.246, pred_bot: 0.562 },
+    { key: "gpt-5.6-sol",  name: "GPT-5.6 Sol",  date: "2026-07-09", l1: 0.498, corr: 0.174, corr_lo: 0.140, corr_hi: 0.206, pred_top: 0.248, pred_mid: 14.059, pred_bot: 0.415 },
+    { key: "gpt-6-astra",  name: "GPT-6 Astra",  date: "2026-09-03", l1: 0.915, corr: 0.174, corr_lo: 0.141, corr_hi: 0.207, pred_top: 0.476, pred_mid: 31.806, pred_bot: 0.719 },
+    { key: "gpt-6.2-astra",  name: "GPT-6.2 Astra",  date: "2026-11-17", l1: 0.320, corr: 0.201, corr_lo: 0.167, corr_hi: 0.235, pred_top: 0.414, pred_mid: 15.049, pred_bot: 0.907 },
   ],
   gemini: [
-    { key: "gemini-4-argon",  name: "Gemini 4 Argon",  date: "2026-10-13", l1: 0.250, corr: 0.264, corr_lo: 0.231, corr_hi: 0.295, pred_top: 0.399, pred_mid: 15.621, pred_bot: 0.264 },
-    { key: "gemini-4-carbon",  name: "Gemini 4 Carbon",  date: "2026-11-10", l1: 0.444, corr: 0.249, corr_lo: 0.215, corr_hi: 0.279, pred_top: 0.364, pred_mid: 13.340, pred_bot: 0.481 },
+    { key: "gemini-4-argon",  name: "Gemini 4 Argon",  date: "2026-10-13", l1: 0.251, corr: 0.264, corr_lo: 0.230, corr_hi: 0.298, pred_top: 0.279, pred_mid: 21.879, pred_bot: 0.463 },
+    { key: "gemini-4-carbon",  name: "Gemini 4 Carbon",  date: "2026-11-10", l1: 0.443, corr: 0.248, corr_lo: 0.215, corr_hi: 0.281, pred_top: 0.336, pred_mid: 1688.042, pred_bot: 0.701 },
   ],
 };
 
@@ -75,9 +81,15 @@ function predMetric(region) {
 // across all regions (the model release dates don't change), only the
 // y-values move — which is what makes the region-switch animation
 // look like the lines sliding vertically.
+// The ratio axis of Figure 6 ends at PRED_AXIS_MAX. A ratio above it comes
+// from a human coefficient that is almost exactly zero (Gemini 4 Carbon in
+// the middle region: 1,688), so the point is drawn just below the top edge
+// (PRED_DRAW_MAX) and the tooltip reports the estimate itself (`est`).
+const PRED_AXIS_MAX = 50;
+const PRED_DRAW_MAX = 44;
 function predDataFor(vendor, region) {
   const metric = predMetric(region);
-  return TREND_DATA[vendor].map((m) => ({ x: m.date, y: m[metric] }));
+  return TREND_DATA[vendor].map((m) => ({ x: m.date, y: Math.min(m[metric], PRED_DRAW_MAX), est: m[metric] }));
 }
 
 // Human-to-human Pearson r reference line for the correlation chart.
@@ -120,29 +132,29 @@ function easeOutCubic(t) {
 const FIG_DATA = {
   human_hist: [11.4586, 25.3444, 31.0956, 24.2510, 7.8504],
   models: {
-    "all":  { hist: [0.45, 23.56, 54.2, 20.77, 1.02],
+    "all":  { hist: [0.45, 22.25, 53.91, 22.16, 1.23],
                     heatmap: [
-                      [0.21, 4.68, 5.58, 1.18, 0.05],
-                      [0.18, 8.15, 13.61, 3.5, 0.13],
-                      [0.08, 6.04, 18.29, 6.76, 0.18],
-                      [0.05, 3.63, 13.43, 6.58, 0.28],
-                      [0.0, 0.9, 3.32, 2.75, 0.44],
+                      [0.21, 4.38, 5.83, 1.24, 0.05],
+                      [0.18, 7.76, 13.49, 4.0, 0.13],
+                      [0.08, 5.78, 18.05, 7.19, 0.28],
+                      [0.05, 3.56, 12.97, 7.04, 0.34],
+                      [0.0, 0.75, 3.35, 2.81, 0.49],
                     ] },
-    "fable-5":   { hist: [4.68, 39.68, 33.03, 20.64, 1.97],
+    "fable-5":   { hist: [4.69, 39.79, 33.0, 20.62, 1.89],
                     heatmap: [
-                      [1.37, 6.51, 2.67, 1.14, 0.05],
-                      [1.62, 13.31, 8.38, 3.36, 0.27],
-                      [0.84, 11.48, 10.73, 6.64, 0.37],
-                      [0.66, 6.94, 8.84, 6.71, 0.68],
-                      [0.16, 1.64, 2.28, 2.69, 0.64],
+                      [1.39, 6.69, 2.35, 1.19, 0.05],
+                      [1.58, 12.76, 7.72, 3.31, 0.21],
+                      [0.8, 11.98, 11.6, 6.61, 0.39],
+                      [0.7, 7.1, 8.91, 6.61, 0.65],
+                      [0.18, 1.7, 2.17, 2.69, 0.67],
                     ] },
-    "fable-5.1":  { hist: [0.9, 14.63, 39.44, 42.48, 2.55],
+    "fable-5.1":  { hist: [0.9, 14.63, 39.42, 42.5, 2.55],
                     heatmap: [
-                      [0.34, 2.96, 5.49, 2.86, 0.08],
-                      [0.31, 5.54, 11.06, 8.32, 0.34],
-                      [0.21, 3.63, 12.4, 14.56, 0.57],
-                      [0.15, 2.16, 8.02, 12.68, 0.93],
-                      [0.03, 0.49, 2.11, 3.94, 0.82],
+                      [0.34, 2.97, 5.47, 2.86, 0.08],
+                      [0.31, 5.54, 11.04, 8.33, 0.34],
+                      [0.21, 3.64, 12.4, 14.57, 0.57],
+                      [0.15, 2.17, 8.02, 12.69, 0.93],
+                      [0.03, 0.49, 2.11, 3.95, 0.83],
                     ] },
     "opus-5.5":  { hist: [1.11, 10.15, 32.68, 51.25, 4.81],
                     heatmap: [
@@ -152,101 +164,109 @@ const FIG_DATA = {
                       [0.15, 1.57, 6.27, 14.6, 1.37],
                       [0.0, 0.34, 1.6, 4.28, 1.19],
                     ] },
-    "fable-5.2":  { hist: [1.64, 16.58, 35.42, 43.53, 2.83],
+    "fable-5.2":  { hist: [1.64, 16.61, 35.43, 43.49, 2.84],
                     heatmap: [
-                      [0.57, 3.63, 4.58, 2.83, 0.1],
-                      [0.62, 5.61, 10.65, 8.38, 0.31],
-                      [0.28, 4.35, 10.93, 15.15, 0.64],
-                      [0.23, 2.44, 6.71, 13.5, 1.08],
-                      [0.0, 0.54, 2.11, 3.86, 0.9],
+                      [0.57, 3.61, 4.59, 2.84, 0.1],
+                      [0.62, 5.6, 10.65, 8.38, 0.31],
+                      [0.28, 4.36, 10.96, 15.14, 0.64],
+                      [0.23, 2.45, 6.73, 13.46, 1.08],
+                      [0.0, 0.54, 2.09, 3.87, 0.9],
                     ] },
-    "opus-4.8":  { hist: [0.21, 20.2, 47.91, 30.58, 1.11],
+    "opus-4.8":  { hist: [0.21, 20.26, 47.98, 30.52, 1.03],
                     heatmap: [
-                      [0.09, 3.77, 5.87, 1.96, 0.05],
-                      [0.09, 7.38, 13.11, 6.19, 0.14],
-                      [0.05, 5.07, 14.69, 10.07, 0.21],
-                      [0.0, 3.17, 11.12, 9.23, 0.32],
-                      [0.0, 0.8, 2.83, 3.36, 0.43],
+                      [0.1, 3.75, 5.81, 1.96, 0.05],
+                      [0.1, 7.05, 12.25, 5.99, 0.13],
+                      [0.05, 5.22, 15.3, 10.67, 0.16],
+                      [0.0, 3.39, 11.11, 9.17, 0.31],
+                      [0.0, 0.85, 2.76, 3.31, 0.49],
                     ] },
-    "opus-4.7":  { hist: [0.25, 21.39, 52.66, 23.98, 1.72],
+    "opus-4.7":  { hist: [0.25, 21.43, 52.74, 23.86, 1.73],
                     heatmap: [
-                      [0.09, 4.27, 6.0, 1.28, 0.14],
-                      [0.14, 7.6, 14.46, 4.36, 0.34],
-                      [0.05, 5.47, 16.47, 7.78, 0.34],
-                      [0.0, 3.06, 12.41, 7.76, 0.62],
-                      [0.0, 0.73, 3.47, 2.9, 0.3],
+                      [0.1, 4.23, 6.01, 1.24, 0.13],
+                      [0.15, 7.15, 13.89, 3.95, 0.39],
+                      [0.05, 5.65, 17.17, 8.21, 0.31],
+                      [0.0, 2.97, 12.62, 7.8, 0.59],
+                      [0.0, 0.8, 3.33, 2.92, 0.34],
                     ] },
-    "opus-4.6":  { hist: [1.02, 49.47, 40.25, 8.97, 0.29],
+    "opus-4.6":  { hist: [1.03, 49.53, 40.24, 8.92, 0.29],
                     heatmap: [
-                      [0.25, 7.43, 3.69, 0.34, 0.05],
-                      [0.34, 15.34, 9.82, 1.32, 0.09],
-                      [0.32, 14.45, 12.58, 2.71, 0.05],
-                      [0.16, 9.09, 11.39, 3.17, 0.0],
-                      [0.02, 2.6, 3.24, 1.44, 0.11],
+                      [0.28, 7.22, 3.82, 0.34, 0.05],
+                      [0.34, 14.54, 9.33, 1.26, 0.08],
+                      [0.36, 14.78, 13.41, 2.78, 0.05],
+                      [0.18, 9.13, 11.55, 3.09, 0.0],
+                      [0.03, 2.6, 3.2, 1.44, 0.13],
                     ] },
-    "opus-4.5":  { hist: [0.0, 67.13, 30.74, 2.05, 0.08],
+    "opus-4.5":  { hist: [0.0, 67.22, 30.65, 2.06, 0.08],
                     heatmap: [
-                      [0.0, 9.42, 2.26, 0.07, 0.02],
-                      [0.0, 19.77, 6.91, 0.23, 0.02],
-                      [0.0, 20.18, 9.33, 0.55, 0.02],
-                      [0.0, 13.96, 9.28, 0.57, 0.0],
-                      [0.0, 3.6, 3.1, 0.71, 0.0],
+                      [0.0, 9.31, 2.32, 0.05, 0.03],
+                      [0.0, 18.81, 6.53, 0.21, 0.03],
+                      [0.0, 20.9, 9.8, 0.64, 0.0],
+                      [0.0, 14.11, 9.29, 0.57, 0.0],
+                      [0.0, 3.59, 3.07, 0.75, 0.0],
                     ] },
-    "gpt-5.5":   { hist: [3.11, 47.25, 32.5, 16.52, 0.61],
+    "gpt-5.5":   { hist: [3.13, 47.35, 32.46, 16.45, 0.62],
                     heatmap: [
-                      [0.78, 6.89, 2.78, 1.3, 0.02],
-                      [1.07, 14.44, 8.05, 3.24, 0.09],
-                      [0.82, 13.73, 10.45, 4.93, 0.18],
-                      [0.48, 9.4, 8.99, 4.84, 0.14],
-                      [0.16, 2.65, 2.21, 2.21, 0.16],
+                      [0.83, 6.76, 2.79, 1.32, 0.03],
+                      [1.08, 13.71, 7.54, 3.1, 0.1],
+                      [0.96, 14.17, 11.07, 5.03, 0.15],
+                      [0.54, 9.63, 8.93, 4.75, 0.13],
+                      [0.15, 2.71, 2.14, 2.22, 0.15],
                     ] },
-    "gpt-5.4":   { hist: [0.08, 59.42, 34.56, 5.77, 0.16],
+    "gpt-5.4":   { hist: [0.08, 59.56, 34.53, 5.67, 0.16],
                     heatmap: [
-                      [0.02, 8.3, 3.14, 0.3, 0.0],
-                      [0.02, 17.57, 8.14, 1.19, 0.0],
-                      [0.05, 17.82, 10.78, 1.41, 0.05],
-                      [0.0, 12.06, 10.07, 1.69, 0.0],
-                      [0.0, 3.42, 2.73, 1.19, 0.07],
+                      [0.03, 8.25, 3.17, 0.26, 0.0],
+                      [0.03, 16.5, 7.84, 1.19, 0.0],
+                      [0.05, 18.59, 11.29, 1.44, 0.0],
+                      [0.0, 12.27, 10.11, 1.57, 0.0],
+                      [0.0, 3.33, 2.81, 1.21, 0.05],
                     ] },
-    "gpt-5.1":   { hist: [1.07, 72.24, 25.05, 1.59, 0.04],
+    "gpt-5.1":   { hist: [1.08, 72.25, 25.04, 1.59, 0.04],
                     heatmap: [
-                      [0.17, 9.31, 2.24, 0.07, 0.02],
-                      [0.38, 20.41, 6.03, 0.29, 0.0],
-                      [0.24, 21.7, 7.67, 0.36, 0.02],
-                      [0.29, 15.84, 7.19, 0.4, 0.0],
-                      [0.1, 4.62, 2.17, 0.5, 0.0],
+                      [0.16, 9.29, 2.23, 0.05, 0.03],
+                      [0.43, 19.25, 5.85, 0.27, 0.0],
+                      [0.27, 22.5, 8.06, 0.4, 0.03],
+                      [0.32, 15.82, 7.22, 0.4, 0.0],
+                      [0.11, 4.56, 2.2, 0.54, 0.0],
                     ] },
-    "gpt-5.6-sol":  { hist: [0.9, 14.02, 31.53, 48.67, 4.88],
+    "gpt-5.6-sol":  { hist: [0.91, 14.07, 31.48, 48.77, 4.77],
                     heatmap: [
-                      [0.26, 2.65, 3.96, 4.37, 0.46],
-                      [0.41, 4.53, 8.67, 10.96, 1.0],
-                      [0.23, 3.81, 9.7, 16.19, 1.39],
-                      [0.1, 2.57, 6.95, 13.1, 1.26],
-                      [0.03, 0.49, 1.85, 4.17, 0.87],
+                      [0.26, 2.66, 3.97, 4.39, 0.44],
+                      [0.41, 4.54, 8.67, 10.99, 0.95],
+                      [0.23, 3.82, 9.7, 16.23, 1.37],
+                      [0.1, 2.58, 6.94, 13.13, 1.21],
+                      [0.03, 0.49, 1.83, 4.18, 0.88],
                     ] },
-    "gpt-6-astra":  { hist: [0.0, 2.7, 23.75, 70.02, 3.52],
+    "gpt-6-astra":  { hist: [0.0, 2.71, 23.76, 70.0, 3.53],
                     heatmap: [
-                      [0.0, 0.72, 3.63, 7.15, 0.21],
-                      [0.0, 1.18, 7.05, 16.74, 0.59],
-                      [0.0, 0.64, 7.23, 22.58, 0.9],
-                      [0.0, 0.39, 4.45, 17.95, 1.18],
-                      [0.0, 0.1, 0.95, 5.63, 0.72],
+                      [0.0, 0.72, 3.64, 7.14, 0.21],
+                      [0.0, 1.19, 7.07, 16.71, 0.59],
+                      [0.0, 0.64, 7.25, 22.59, 0.9],
+                      [0.0, 0.39, 4.46, 17.92, 1.19],
+                      [0.0, 0.1, 0.95, 5.62, 0.72],
                     ] },
-    "gemini-4-argon":  { hist: [13.68, 33.54, 23.3, 26.33, 3.15],
+    "gpt-6.2-astra":  { hist: [1.27, 25.44, 44.72, 26.51, 2.06],
                     heatmap: [
-                      [3.24, 4.84, 1.59, 1.88, 0.15],
-                      [4.58, 10.29, 5.3, 5.02, 0.39],
-                      [3.06, 10.42, 8.23, 8.9, 0.75],
-                      [2.24, 6.43, 6.15, 8.13, 1.03],
-                      [0.46, 1.62, 1.72, 2.73, 0.87],
+                      [0.46, 4.41, 4.56, 2.14, 0.13],
+                      [0.44, 8.28, 11.14, 5.39, 0.31],
+                      [0.23, 7.25, 15.06, 8.33, 0.52],
+                      [0.28, 4.54, 10.83, 7.79, 0.52],
+                      [0.08, 0.95, 3.12, 2.66, 0.59],
                     ] },
-    "gemini-4-carbon":  { hist: [4.8, 21.48, 21.76, 46.43, 5.53],
+    "gemini-4-argon":  { hist: [13.73, 33.58, 23.22, 26.3, 3.16],
                     heatmap: [
-                      [1.24, 3.83, 2.73, 3.65, 0.23],
-                      [1.78, 6.97, 5.71, 10.32, 0.77],
-                      [1.16, 5.87, 7.21, 15.52, 1.62],
-                      [0.62, 3.78, 4.92, 13.02, 1.65],
-                      [0.05, 1.0, 0.95, 4.17, 1.24],
+                      [3.25, 4.82, 1.6, 1.88, 0.15],
+                      [4.59, 10.29, 5.29, 5.0, 0.39],
+                      [3.07, 10.44, 8.25, 8.87, 0.75],
+                      [2.24, 6.45, 6.16, 8.07, 1.03],
+                      [0.46, 1.62, 1.7, 2.73, 0.88],
+                    ] },
+    "gemini-4-carbon":  { hist: [4.81, 21.5, 21.75, 46.38, 5.55],
+                    heatmap: [
+                      [1.24, 3.84, 2.71, 3.66, 0.23],
+                      [1.78, 6.99, 5.7, 10.29, 0.77],
+                      [1.16, 5.88, 7.22, 15.51, 1.63],
+                      [0.62, 3.79, 4.93, 12.98, 1.65],
+                      [0.05, 1.01, 0.95, 4.15, 1.24],
                     ] },
   },
   // for histogram x-axis: scores 1..5
@@ -263,6 +283,7 @@ const MODEL_LABELS = {
   "opus-4.7": "Anthropic Opus 4.7",
   "opus-4.6": "Anthropic Opus 4.6",
   "opus-4.5": "Anthropic Opus 4.5",
+  "gpt-6.2-astra": "OpenAI GPT-6.2 Astra",
   "gpt-6-astra": "OpenAI GPT-6 Astra",
   "gpt-5.6-sol": "OpenAI GPT-5.6 Sol",
   "gpt-5.5":  "OpenAI GPT-5.5",
@@ -284,6 +305,7 @@ const MODEL_RELEASE_DATES = {
   "opus-4.7": "2026-04-16",
   "opus-4.6": "2026-02-05",
   "opus-4.5": "2025-11-24",
+  "gpt-6.2-astra": "2026-11-17",
   "gpt-6-astra": "2026-09-03",
   "gpt-5.6-sol": "2026-07-09",
   "gpt-5.5":  "2026-04-23",
@@ -302,6 +324,7 @@ const MODEL_RUN_DATES = {
   "opus-4.7": "2026-05-02",
   "opus-4.6": "2026-05-02",
   "opus-4.5": "2026-05-02",
+  "gpt-6.2-astra": "2026-11-26",
   "gpt-6-astra": "2026-09-06",
   "gpt-5.6-sol": "2026-07-10",
   "gpt-5.5":  "2026-05-02",
@@ -598,7 +621,7 @@ const Y_CFG_PRED = {
     // (AI strongly dominant in middle), top tail values reach ~0.03
     // (humans strongly dominant on the very best papers — gpt-5.4 is
     // the extreme low end at 0.035).
-    min: 0.02, max: 50,
+    min: 0.02, max: PRED_AXIS_MAX,
     afterFit: (scale) => { scale.width = 44; },
     afterBuildTicks: (scale) => {
       scale.ticks = [
@@ -1455,8 +1478,11 @@ const chartPred = new Chart(document.getElementById("chart-pred"), {
             return ds.label;
           },
           label: (item) => {
-            const v = Number(item.parsed.y);
-            return `|β_H| / |β_AI| = ${v.toFixed(2)}  (released ${fmtDate(item.parsed.x)})`;
+            const est = item.raw && item.raw.est !== undefined ? Number(item.raw.est) : Number(item.parsed.y);
+            const line = `|β_AI| / |β_H| = ${est >= 100 ? Math.round(est).toLocaleString("en-US") : est.toFixed(2)}  (released ${fmtDate(item.parsed.x)})`;
+            return est > PRED_AXIS_MAX
+              ? [line, "above the axis: the human coefficient is close to zero"]
+              : line;
           },
         },
         filter: (item) => !item.dataset.label.startsWith("_"),
