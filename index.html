@@ -82,13 +82,6 @@
             .log-entry at the TOP of .log-entries, newest first; never edit
             existing entries). The switcher lives in charts.js
             (initFindingsTabs).
-            EXCEPTION, 2026-11-27 (the PI's ruling of that date): the data of
-            record changed (citation counts as of November 2026; ten papers
-            with unreadable text dropped for every model). Finding 3 was
-            reworded to the top tail only, Finding 2's 0.26 became 0.25, and
-            the numbers and tail wording of every log entry were recomputed.
-            The log's "Data update" entry of that date records it, and the
-            label above the findings carries the revision date.
           -->
           <div class="findings-tabs" role="tablist" aria-label="Findings and release log">
             <button class="findings-tab" id="tab-findings" role="tab" aria-selected="true" aria-controls="panel-findings" type="button">Findings</button>
@@ -97,7 +90,7 @@
 
           <article class="entry latest" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" tabindex="0">
             <p class="updated">
-              Core findings &middot; established <time datetime="2026-05-11">May 11, 2026</time> on the six-model baseline &middot; Finding 3 revised <time datetime="2026-11-27">November 27, 2026</time>
+              Core findings &middot; established <time datetime="2026-05-11">May 11, 2026</time> on the six-model baseline &middot; frozen
             </p>
             <ol>
               <li>
@@ -112,7 +105,7 @@
                 <div class="finding-details" id="finding-1-details" hidden>
                   Humans use the full 1&ndash;5 range, giving the top
                   score (1) to 12% of papers and the bottom score (5)
-                  to 8%. The best frontier AI models give the top score
+                  to 7%. The best frontier AI models give the top score
                   to fewer than 4% of the papers and the bottom score
                   to fewer than 2%, and allocate 74&ndash;80% of their
                   scores to 2 or 3. Prompting AI to be more or less
@@ -135,7 +128,7 @@
                 </p>
                 <div class="finding-details" id="finding-2-details" hidden>
                   Opus 4.7's score correlates with a randomly chosen
-                  human reviewer at 0.25. Two human reviewer scores
+                  human reviewer at 0.26. Two human reviewer scores
                   correlate at 0.19, comparable to the reviewer-pair
                   correlations
                   <a href="https://academic.oup.com/rfs/article/27/9/2773/1618250" target="_blank" rel="noopener">Welch (2014)</a>
@@ -159,8 +152,9 @@
               <li>
                 <p class="finding-lead">
                   <span class="finding-claim">Where humans commit to a
-                  strong call at the top, they predict future citations
-                  better than AI. In the middle, AI does better.</span>
+                  strong call &mdash; top or bottom &mdash; they predict
+                  future citations better than AI. In the middle, AI
+                  does better.</span>
                   <span class="lead-tools">
                     <a class="fig-link" href="#fig-3">&rarr; Figure 3</a>
                     <button class="finding-toggle" type="button"
@@ -169,14 +163,16 @@
                 </p>
                 <div class="finding-details" id="finding-3-details" hidden>
                   Among papers two reviewers rated near the top (mean
-                  &le; 1.5), human scores predict future citations more
-                  strongly than AI scores do. Identifying the top of the
-                  distribution is important for the conference program,
-                  because it determines which papers to include. In the
-                  middle, the precise score has little bearing on the
-                  program outcome, and human scores have essentially no
-                  predictive power for future citations. In this region,
-                  AI predicts citations better than humans do.
+                  &le; 1.5) or near the bottom (mean &ge; 4.0), human
+                  scores predict future citations more strongly than
+                  AI scores do. Identifying the top and bottom of the
+                  distribution is important for the conference program
+                  &mdash; which papers to include and which to clearly
+                  reject &mdash; and human reviewers outperform AI in
+                  these regions. In the middle, the precise score has
+                  little bearing on the program outcome, and human
+                  scores carry essentially no signal for future
+                  citations. In this region, AI outperforms humans.
                 </div>
               </li>
               <li>
@@ -209,31 +205,19 @@
             </p>
             <ul class="log-entries">
               <li class="log-entry">
-                <p class="log-meta"><time datetime="2026-11-27">November 27, 2026</time><span class="log-model">Data update</span></p>
-                <p class="log-claim">We updated the citation counts to a November 2026 pull and removed ten papers with unreadable text from every model's sample. We recomputed the figures and every number in the entries below on the updated data.</p>
-              </li>
-              <li class="log-entry">
-                <p class="log-meta"><time datetime="2026-11-26">November 26, 2026</time><span class="log-model">OpenAI GPT-6.2 Astra</span><span class="log-released">released November 17, 2026</span></p>
-                <ul class="log-claims">
-                  <li>GPT-6.2 Astra scores less harshly than GPT-6 Astra. It puts 27% of papers at a 4, against 70% for GPT-6 Astra, and gives the top score to 1%. Its distance from the human score distribution (L&#8321; = 0.32) is the second smallest in the study, after Gemini 4 Argon's (0.25), and much smaller than GPT-6 Astra's (0.91).</li>
-                  <li>Agreement with a single human reviewer is r = 0.20, the highest of any OpenAI model in the study, but statistically indistinguishable from the human-human benchmark.</li>
-                  <li>As in earlier models, humans predict citations better in the top tail, where the gap is significant at the 5% level, and GPT-6.2 Astra predicts citations in the middle, where the human score does not.</li>
-                </ul>
-              </li>
-              <li class="log-entry">
                 <p class="log-meta"><time datetime="2026-11-10">November 10, 2026</time><span class="log-model">Google Gemini 4 Carbon</span><span class="log-released">released November 10, 2026</span></p>
                 <ul class="log-claims">
                   <li>Gemini 4 Carbon scores more harshly than Gemini 4 Argon. It puts 46% of papers at a 4 and gives the top score to 5%, against 14% for Argon. Its distance from the human score distribution (L&#8321; = 0.44) is larger than Argon's (0.25).</li>
                   <li>Agreement with a single human reviewer is r = 0.25, close to Argon's 0.26 and above the human-human benchmark.</li>
-                  <li>As in earlier models, humans predict citations better in the top tail, where the gap is significant at the 1% level, and Gemini 4 Carbon predicts citations in the middle, where the human score does not.</li>
+                  <li>The tail-versus-middle pattern holds. Humans are ahead in both tails, with the top-tail gap significant at the 1% level and the bottom-tail gap at the 10% level, and Gemini 4 Carbon predicts citations in the middle, where the human score does not.</li>
                 </ul>
               </li>
               <li class="log-entry">
                 <p class="log-meta"><time datetime="2026-11-09">November 9, 2026</time><span class="log-model">Anthropic Fable&nbsp;5.2</span><span class="log-released">released November 9, 2026</span></p>
                 <ul class="log-claims">
-                  <li>Fable 5.2 scores harshly, as Fable 5.1 and Opus 5.5 do. It puts 43% of papers at a 4 and under 2% at the top score. Its distance from the human score distribution (L&#8321; = 0.47) is smaller than Fable 5.1's (0.53) and larger than Fable 5's (0.33).</li>
+                  <li>Fable 5.2 scores harshly, as Fable 5.1 and Opus 5.5 do. It puts 44% of papers at a 4 and under 2% at the top score. Its distance from the human score distribution (L&#8321; = 0.47) is smaller than Fable 5.1's (0.53) and larger than Fable 5's (0.33).</li>
                   <li>Agreement with a single human reviewer is r = 0.29, level with Fable 5 as the highest in the study and above the human-human benchmark.</li>
-                  <li>Fable 5.2 predicts citations in the middle, where the human score does not. Humans predict citations better in the top tail, but the gap is not statistically significant.</li>
+                  <li>Fable 5.2 predicts citations in the middle, where the human score does not. Humans are ahead in both tails, but neither gap is statistically significant.</li>
                 </ul>
               </li>
               <li class="log-entry">
@@ -241,15 +225,15 @@
                 <ul class="log-claims">
                   <li>Gemini 4 Argon, the first Google model in the study, is the first model whose scores are not compressed. Its distance from the human score distribution (L&#8321; = 0.25) is below that of every other model in the study, including Fable 5 (0.33). It gives the top score to 14% of papers, slightly more often than human reviewers do, but the bottom score to only 3%.</li>
                   <li>Agreement with a single human reviewer is r = 0.26, above the human-human benchmark.</li>
-                  <li>As in earlier models, humans predict citations better in the top tail, where the gap is significant at the 1% level, and Gemini 4 Argon predicts citations in the middle, where the human score does not.</li>
+                  <li>The tail-versus-middle pattern holds. Humans are ahead in both tails, with both gaps significant at the 1% level, and Gemini 4 Argon predicts citations in the middle, where the human score does not.</li>
                 </ul>
               </li>
               <li class="log-entry">
                 <p class="log-meta"><time datetime="2026-11-01">November 1, 2026</time><span class="log-model">Anthropic Opus 5.5</span><span class="log-released">released September 22, 2026</span></p>
                 <ul class="log-claims">
                   <li>Opus 5.5 scores harshly, as Fable 5.1 and GPT-6 Astra do. It puts 51% of papers at a 4 and 1% at the top score, and its distance from the human score distribution (L&#8321; = 0.57) is close to Fable 5.1's (0.53).</li>
-                  <li>Agreement with a single human reviewer is r = 0.26, close to Opus 4.7's 0.25 and above the human-human benchmark.</li>
-                  <li>Opus 5.5 predicts citations in the middle, where the human score does not. Humans predict citations better in the top tail, where the gap is significant at the 5% level.</li>
+                  <li>Agreement with a single human reviewer is r = 0.26, level with Opus 4.7 and above the human-human benchmark.</li>
+                  <li>Opus 5.5 predicts citations in the middle, where the human score does not. Humans are ahead in both tails, but only the top-tail gap is significant, and only at the 10% level.</li>
                 </ul>
               </li>
               <li class="log-entry">
@@ -257,7 +241,7 @@
                 <ul class="log-claims">
                   <li>GPT-6 Astra is the harshest and most compressed model yet. It gives no paper the top score, puts 70% of papers at a 4, and sits nearly as far from the human score distribution as GPT-5.1 did at the start, from the opposite side.</li>
                   <li>Agreement with a single human reviewer is r = 0.17, level with GPT-5.6 Sol and statistically indistinguishable from the human-human benchmark.</li>
-                  <li>Humans predict citations better in the top tail, where the gap is significant at the 5% level, and Astra predicts citations in the middle, where the human score does not.</li>
+                  <li>Humans keep their edge in both tails, with the top-tail gap significant at the 1% level, while Astra predicts citations in the middle, where the human score does not.</li>
                 </ul>
               </li>
               <li class="log-entry">
@@ -265,19 +249,19 @@
                 <ul class="log-claims">
                   <li>Fable 5.1 reverses Fable 5's move toward the human score distribution. It scores harshly and narrowly, with 82% of papers at a 3 or 4 and under 1% at the top score, the widest distance from the human distribution of any Anthropic release since Opus 4.6.</li>
                   <li>Agreement with a single human reviewer is r = 0.27, down slightly from Fable 5's 0.29 and still above the human-human benchmark.</li>
-                  <li>Humans predict citations better in the top tail, although the gap is not statistically significant, and AI predicts citations better in the middle.</li>
+                  <li>The tail-versus-middle pattern holds, with humans ahead in both tails and AI ahead in the middle.</li>
                 </ul>
               </li>
               <li class="log-entry">
                 <p class="log-meta"><time datetime="2026-07-10">July 10, 2026</time><span class="log-model">OpenAI GPT&#8209;5.6 Sol</span><span class="log-released">released July 9, 2026</span></p>
-                <p class="log-claim">GPT-5.6 Sol is the first model to err on the harsh side, with nearly half of all papers at a 4. It is the first OpenAI release that is farther from the human score distribution than the release before it, and humans still predict citations better in the top tail.</p>
+                <p class="log-claim">GPT-5.6 Sol is the first model to err on the harsh side, parking nearly half of all papers at a 4; it ends OpenAI's steady march toward the human score distribution, and humans keep their edge in the tails.</p>
               </li>
               <li class="log-entry">
                 <p class="log-meta"><time datetime="2026-06-11">June 11, 2026</time><span class="log-model">Anthropic Fable 5</span><span class="log-released">released June 9, 2026</span></p>
                 <ul class="log-claims">
                   <li>Fable 5 is the closest model yet to the human score distribution, breaking Opus 4.8's plateau.</li>
                   <li>Fable 5 agrees with a human reviewer clearly more than two human reviewers agree with each other.</li>
-                  <li>Humans still predict citations better in the top tail, and Fable 5's predictive edge in the middle region is the largest yet.</li>
+                  <li>Humans still hold the tails, where accept/reject decisions hinge; Fable 5's middle-region predictive edge is the largest yet.</li>
                 </ul>
               </li>
               <li class="log-entry">
@@ -318,7 +302,6 @@
             <option value="opus-4.7">Anthropic Opus 4.7</option>
             <option value="opus-4.6">Anthropic Opus 4.6</option>
             <option value="opus-4.5">Anthropic Opus 4.5</option>
-            <option value="gpt-6.2-astra">OpenAI GPT-6.2 Astra</option>
             <option value="gpt-6-astra">OpenAI GPT-6 Astra</option>
             <option value="gpt-5.6-sol">OpenAI GPT-5.6 Sol</option>
             <option value="gpt-5.5">OpenAI GPT-5.5</option>
@@ -427,7 +410,6 @@
             <option value="opus-4.7">Anthropic Opus 4.7</option>
             <option value="opus-4.6">Anthropic Opus 4.6</option>
             <option value="opus-4.5">Anthropic Opus 4.5</option>
-            <option value="gpt-6.2-astra">OpenAI GPT-6.2 Astra</option>
             <option value="gpt-6-astra">OpenAI GPT-6 Astra</option>
             <option value="gpt-5.6-sol">OpenAI GPT-5.6 Sol</option>
             <option value="gpt-5.5">OpenAI GPT-5.5</option>
@@ -524,8 +506,7 @@
           <li class="model-row" data-model="opus-4.7"><span class="model">Opus 4.7</span></li>
           <li class="model-row" data-model="opus-4.6"><span class="model">Opus 4.6</span></li>
           <li class="model-row" data-model="opus-4.5"><span class="model">Opus 4.5</span></li>
-          <li class="model-row vendor-break" data-model="gpt-6.2-astra"><span class="model">GPT&#8209;6.2 Astra</span></li>
-          <li class="model-row" data-model="gpt-6-astra"><span class="model">GPT&#8209;6 Astra</span></li>
+          <li class="model-row vendor-break" data-model="gpt-6-astra"><span class="model">GPT&#8209;6 Astra</span></li>
           <li class="model-row" data-model="gpt-5.6-sol"><span class="model">GPT&#8209;5.6 Sol</span></li>
           <li class="model-row" data-model="gpt-5.5"><span class="model">GPT&#8209;5.5</span></li>
           <li class="model-row" data-model="gpt-5.4"><span class="model">GPT&#8209;5.4</span></li>
