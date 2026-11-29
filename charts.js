@@ -15,18 +15,18 @@
 // Trend data. l1 = L1 distributional distance to pooled human reference.
 // corr = Pearson r between AI score and a single randomly chosen human
 // reviewer (one paper contributes both (ai, h1) and (ai, h2) rows).
-// corr_lo / corr_hi = 95% paper-clustered bootstrap CI (2000 reps).
-// All numbers from code/analysis/compute_ai_vs_single_human_raw.py
-// output on raw 2-reviewer sample (no pure-fit comment classifier
-// applied — consistent with the website's "no written comment" claim).
+// corr_lo / corr_hi = 95% paper-clustered bootstrap CI. For the fourteen
+// models in the paper they are the paper's intervals (2,000 draws; set by
+// claude_code/website_fixes_after_revert_20261128.py); for the Gemini
+// models, which are not in the paper, 1,000 draws (seed 20260906).
+// The point estimates are those of
+// code/analysis/compute_ai_vs_single_human_raw.py on the raw 2-reviewer
+// sample (no pure-fit comment classifier applied — consistent with the
+// website's "no written comment" claim).
 // n ranges from 1,799 to 1,946 papers depending on the model.
 // Release dates verified via vendor announcements (Nov 2025 - Nov 2026).
-// pred_top, pred_mid = |β_H|/|β_AI| in the top-tail and middle score
-// regions, computed from each model's Poisson PML citation regression.
-// Top values > 1 (humans dominate top tail). Middle values < 1 (AI
-// dominates middle). Plotting both on a log scale makes the symmetry
-// visible: as AI improves, top decreases toward 1 from above and
-// middle decreases away from 1 below.
+// (A comment here described pred_top and pred_mid as |β_H|/|β_AI|. The
+// stored values are the inverse, as the next lines say; corrected 2026-11-28.)
 // pred_top / pred_mid / pred_bot are |β_AI| / |β_H| — the AI score's
 // Poisson coefficient over the human score's, in that region. Higher
 // = AI predicts citations better than humans (above 1 = AI dominant;
@@ -40,17 +40,17 @@ const TREND_DATA = {
     { key: "opus-4.7", name: "Opus 4.7", date: "2026-04-16", l1: 0.431, corr: 0.256, corr_lo: 0.223, corr_hi: 0.289, pred_top: 0.740, pred_mid: 11.579, pred_bot: 0.300 },
     { key: "opus-4.8", name: "Opus 4.8", date: "2026-05-28", l1: 0.463, corr: 0.232, corr_lo: 0.198, corr_hi: 0.265, pred_top: 0.623, pred_mid: 20.794, pred_bot: 0.276 },
     { key: "fable-5",  name: "Fable 5",  date: "2026-06-09", l1: 0.327, corr: 0.291, corr_lo: 0.257, corr_hi: 0.322, pred_top: 0.549, pred_mid: 24.277, pred_bot: 0.758 },
-    { key: "fable-5.1",  name: "Fable 5.1",  date: "2026-09-01", l1: 0.531, corr: 0.269, corr_lo: 0.236, corr_hi: 0.301, pred_top: 0.825, pred_mid: 9.756, pred_bot: 0.643 },
-    { key: "opus-5.5",  name: "Opus 5.5",  date: "2026-09-22", l1: 0.572, corr: 0.257, corr_lo: 0.224, corr_hi: 0.288, pred_top: 0.538, pred_mid: 7.453, pred_bot: 0.566 },
-    { key: "fable-5.2",  name: "Fable 5.2",  date: "2026-11-09", l1: 0.472, corr: 0.290, corr_lo: 0.260, corr_hi: 0.320, pred_top: 0.751, pred_mid: 4.472, pred_bot: 0.544 },
+    { key: "fable-5.1",  name: "Fable 5.1",  date: "2026-09-01", l1: 0.531, corr: 0.269, corr_lo: 0.236, corr_hi: 0.300, pred_top: 0.825, pred_mid: 9.756, pred_bot: 0.643 },
+    { key: "opus-5.5",  name: "Opus 5.5",  date: "2026-09-22", l1: 0.572, corr: 0.257, corr_lo: 0.223, corr_hi: 0.288, pred_top: 0.538, pred_mid: 7.453, pred_bot: 0.566 },
+    { key: "fable-5.2",  name: "Fable 5.2",  date: "2026-11-09", l1: 0.472, corr: 0.290, corr_lo: 0.259, corr_hi: 0.322, pred_top: 0.751, pred_mid: 4.472, pred_bot: 0.544 },
   ],
   gpt: [
-    { key: "gpt-5.1",  name: "GPT-5.1",  date: "2025-11-12", l1: 0.938, corr: 0.112, corr_lo: 0.076, corr_hi: 0.148, pred_top: 0.339, pred_mid: 1.452, pred_bot: 0.693 },
-    { key: "gpt-5.4",  name: "GPT-5.4",  date: "2026-03-05", l1: 0.751, corr: 0.166, corr_lo: 0.131, corr_hi: 0.201, pred_top: 0.041, pred_mid: 2.689, pred_bot: 0.943 },
-    { key: "gpt-5.5",  name: "GPT-5.5",  date: "2026-04-23", l1: 0.466, corr: 0.176, corr_lo: 0.141, corr_hi: 0.212, pred_top: 0.220, pred_mid: 10.480, pred_bot: 0.406 },
-    { key: "gpt-5.6-sol",  name: "GPT-5.6 Sol",  date: "2026-07-09", l1: 0.497, corr: 0.172, corr_lo: 0.138, corr_hi: 0.206, pred_top: 0.300, pred_mid: 21.529, pred_bot: 0.373 },
-    { key: "gpt-6-astra",  name: "GPT-6 Astra",  date: "2026-09-03", l1: 0.915, corr: 0.174, corr_lo: 0.140, corr_hi: 0.206, pred_top: 0.462, pred_mid: 30.448, pred_bot: 0.526 },
-    { key: "gpt-6.2-astra",  name: "GPT-6.2 Astra",  date: "2026-11-17", l1: 0.321, corr: 0.202, corr_lo: 0.168, corr_hi: 0.237, pred_top: 0.491, pred_mid: 21.084, pred_bot: 0.615 },
+    { key: "gpt-5.1",  name: "GPT-5.1",  date: "2025-11-12", l1: 0.938, corr: 0.112, corr_lo: 0.074, corr_hi: 0.148, pred_top: 0.339, pred_mid: 1.452, pred_bot: 0.693 },
+    { key: "gpt-5.4",  name: "GPT-5.4",  date: "2026-03-05", l1: 0.751, corr: 0.166, corr_lo: 0.129, corr_hi: 0.202, pred_top: 0.041, pred_mid: 2.689, pred_bot: 0.943 },
+    { key: "gpt-5.5",  name: "GPT-5.5",  date: "2026-04-23", l1: 0.466, corr: 0.176, corr_lo: 0.143, corr_hi: 0.210, pred_top: 0.220, pred_mid: 10.480, pred_bot: 0.406 },
+    { key: "gpt-5.6-sol",  name: "GPT-5.6 Sol",  date: "2026-07-09", l1: 0.497, corr: 0.172, corr_lo: 0.137, corr_hi: 0.206, pred_top: 0.300, pred_mid: 21.529, pred_bot: 0.373 },
+    { key: "gpt-6-astra",  name: "GPT-6 Astra",  date: "2026-09-03", l1: 0.915, corr: 0.174, corr_lo: 0.141, corr_hi: 0.205, pred_top: 0.462, pred_mid: 30.448, pred_bot: 0.526 },
+    { key: "gpt-6.2-astra",  name: "GPT-6.2 Astra",  date: "2026-11-17", l1: 0.321, corr: 0.202, corr_lo: 0.167, corr_hi: 0.235, pred_top: 0.491, pred_mid: 21.084, pred_bot: 0.615 },
   ],
   gemini: [
     { key: "gemini-4-argon",  name: "Gemini 4 Argon",  date: "2026-10-13", l1: 0.250, corr: 0.264, corr_lo: 0.231, corr_hi: 0.295, pred_top: 0.399, pred_mid: 15.621, pred_bot: 0.264 },
@@ -596,12 +596,13 @@ Y_CFG_CORR.axis.afterBuildTicks = function (scale) {
 };
 Y_CFG_CORR.axis.ticks.callback = (v) => v.toFixed(1);
 
-// Predictive-edge chart (Figure 6). Y is the ratio |β_H| / |β_AI| in
-// the TOP TAIL score region (mean ≤ 1.5) on a LOG scale, which is
-// the natural scale for a ratio of two estimates and which gracefully
-// handles outliers (GPT-5.4's β_AI was nearly zero, blowing up its
-// point estimate). Values above 1 = humans dominate; values closer
-// to 1 = AI is closing the gap. Reference at y=1 = parity.
+// Predictive-edge chart (Figure 6). Y is the ratio |β_AI| / |β_H| in
+// the selected score region (top tail, middle or bottom tail) on a LOG
+// scale, which is the natural scale for a ratio of two estimates and
+// which handles extreme values (GPT-5.4's top-tail β_AI is nearly zero).
+// Values below 1 = humans predict citations better; values above 1 = AI
+// does. Reference at y=1 = parity. (Corrected 2026-11-28: this comment
+// and the tooltip label named the inverse ratio.)
 const Y_CFG_PRED = {
   axis: {
     type: "logarithmic",
@@ -1468,7 +1469,7 @@ const chartPred = new Chart(document.getElementById("chart-pred"), {
           },
           label: (item) => {
             const v = Number(item.parsed.y);
-            return `|β_H| / |β_AI| = ${v.toFixed(2)}  (released ${fmtDate(item.parsed.x)})`;
+            return `|β_AI| / |β_H| = ${v.toFixed(2)}  (released ${fmtDate(item.parsed.x)})`;
           },
         },
         filter: (item) => !item.dataset.label.startsWith("_"),
