@@ -18,13 +18,14 @@
 // corr_lo / corr_hi = 95% paper-clustered bootstrap CI. For the fourteen
 // models in the paper they are the paper's intervals (2,000 draws; set by
 // claude_code/website_fixes_after_revert_20261128.py); for the Gemini
-// models, which are not in the paper, 1,000 draws (seed 20260906).
+// models and GPT-6.3 Astra, which are not in the paper, 1,000 draws
+// (seed 20260906).
 // The point estimates are those of
 // code/analysis/compute_ai_vs_single_human_raw.py on the raw 2-reviewer
 // sample (no pure-fit comment classifier applied — consistent with the
 // website's "no written comment" claim).
 // n ranges from 1,799 to 1,946 papers depending on the model.
-// Release dates verified via vendor announcements (Nov 2025 - Nov 2026).
+// Release dates verified via vendor announcements (Nov 2025 - Dec 2026).
 // (A comment here described pred_top and pred_mid as |β_H|/|β_AI|. The
 // stored values are the inverse, as the next lines say; corrected 2026-11-28.)
 // pred_top / pred_mid / pred_bot are |β_AI| / |β_H| — the AI score's
@@ -51,6 +52,7 @@ const TREND_DATA = {
     { key: "gpt-5.6-sol",  name: "GPT-5.6 Sol",  date: "2026-07-09", l1: 0.497, corr: 0.172, corr_lo: 0.137, corr_hi: 0.206, pred_top: 0.300, pred_mid: 21.529, pred_bot: 0.373 },
     { key: "gpt-6-astra",  name: "GPT-6 Astra",  date: "2026-09-03", l1: 0.915, corr: 0.174, corr_lo: 0.141, corr_hi: 0.205, pred_top: 0.462, pred_mid: 30.448, pred_bot: 0.526 },
     { key: "gpt-6.2-astra",  name: "GPT-6.2 Astra",  date: "2026-11-17", l1: 0.321, corr: 0.202, corr_lo: 0.167, corr_hi: 0.235, pred_top: 0.491, pred_mid: 21.084, pred_bot: 0.615 },
+    { key: "gpt-6.3-astra",  name: "GPT-6.3 Astra",  date: "2026-12-11", l1: 0.505, corr: 0.205, corr_lo: 0.170, corr_hi: 0.239, pred_top: 0.299, pred_mid: 56.502, pred_bot: 0.351 },
   ],
   gemini: [
     { key: "gemini-4-argon",  name: "Gemini 4 Argon",  date: "2026-10-13", l1: 0.250, corr: 0.264, corr_lo: 0.231, corr_hi: 0.295, pred_top: 0.399, pred_mid: 15.621, pred_bot: 0.264 },
@@ -121,13 +123,13 @@ function easeOutCubic(t) {
 const FIG_DATA = {
   human_hist: [11.4586, 25.3444, 31.0956, 24.2510, 7.8504],
   models: {
-    "all":  { hist: [0.45, 22.16, 53.95, 22.2, 1.23],
+    "all":  { hist: [0.61, 22.2, 53.54, 22.41, 1.23],
                     heatmap: [
-                      [0.21, 4.37, 5.84, 1.23, 0.05],
-                      [0.18, 7.74, 13.5, 4.01, 0.13],
-                      [0.08, 5.76, 18.0, 7.23, 0.28],
-                      [0.05, 3.55, 12.94, 7.1, 0.33],
-                      [0.0, 0.75, 3.37, 2.8, 0.49],
+                      [0.28, 4.3, 5.79, 1.31, 0.03],
+                      [0.26, 7.74, 13.4, 4.06, 0.1],
+                      [0.1, 5.74, 17.98, 7.25, 0.28],
+                      [0.08, 3.68, 12.76, 7.07, 0.39],
+                      [0.0, 0.77, 3.37, 2.78, 0.49],
                     ] },
     "fable-5":   { hist: [4.68, 39.68, 33.03, 20.64, 1.97],
                     heatmap: [
@@ -241,6 +243,14 @@ const FIG_DATA = {
                       [0.28, 4.53, 10.88, 7.77, 0.51],
                       [0.08, 0.95, 3.14, 2.65, 0.59],
                     ] },
+    "gpt-6.3-astra":  { hist: [0.98, 13.23, 38.29, 42.3, 5.2],
+                    heatmap: [
+                      [0.41, 2.57, 4.76, 3.68, 0.28],
+                      [0.39, 4.55, 10.39, 9.39, 0.85],
+                      [0.13, 3.32, 12.68, 13.97, 1.26],
+                      [0.18, 2.31, 8.15, 11.65, 1.67],
+                      [0.03, 0.46, 2.34, 3.6, 0.98],
+                    ] },
     "gemini-4-argon":  { hist: [13.68, 33.54, 23.3, 26.33, 3.15],
                     heatmap: [
                       [3.24, 4.84, 1.59, 1.88, 0.15],
@@ -272,6 +282,7 @@ const MODEL_LABELS = {
   "opus-4.7": "Anthropic Opus 4.7",
   "opus-4.6": "Anthropic Opus 4.6",
   "opus-4.5": "Anthropic Opus 4.5",
+  "gpt-6.3-astra": "OpenAI GPT-6.3 Astra",
   "gpt-6.2-astra": "OpenAI GPT-6.2 Astra",
   "gpt-6-astra": "OpenAI GPT-6 Astra",
   "gpt-5.6-sol": "OpenAI GPT-5.6 Sol",
@@ -294,6 +305,7 @@ const MODEL_RELEASE_DATES = {
   "opus-4.7": "2026-04-16",
   "opus-4.6": "2026-02-05",
   "opus-4.5": "2025-11-24",
+  "gpt-6.3-astra": "2026-12-11",
   "gpt-6.2-astra": "2026-11-17",
   "gpt-6-astra": "2026-09-03",
   "gpt-5.6-sol": "2026-07-09",
@@ -313,6 +325,7 @@ const MODEL_RUN_DATES = {
   "opus-4.7": "2026-05-02",
   "opus-4.6": "2026-05-02",
   "opus-4.5": "2026-05-02",
+  "gpt-6.3-astra": "2026-12-11",
   "gpt-6.2-astra": "2026-11-26",
   "gpt-6-astra": "2026-09-06",
   "gpt-5.6-sol": "2026-07-10",
@@ -483,21 +496,21 @@ const POINT_BASE = {
 };
 
 // ============================================================
-// X-axis: only Nov 2025 and Sep 2026 labeled
+// X-axis: only the first and the latest release month are labeled
 // ============================================================
 // Two anchor labels bracket the data: the first releases (Nov 2025)
-// and the latest (Nov 2026). Intermediate months are left unlabeled
+// and the latest (Dec 2026). Intermediate months are left unlabeled
 // because at the trend charts' narrow width adjacent month labels
 // collide (several releases are only ~5 weeks apart).
 
 const X_MIN = "2025-10-15";
-const X_MAX = "2026-11-30";
+const X_MAX = "2026-12-31";
 
 // Custom: only labeled ticks, positioned at ~2/3 of each month so
 // the labels sit visually close to where the data lives, not at the
 // month boundary.
 const TICK_NOV = new Date(2025, 10, 20).getTime();
-const TICK_LAST = new Date(2026, 10, 9).getTime();  // Nov 2026 (Fable 5.2, 2026-11-09)
+const TICK_LAST = new Date(2026, 11, 11).getTime();  // Dec 2026 (GPT-6.3 Astra, 2026-12-11)
 
 const X_AXIS_TIME = {
   type: "time",
@@ -517,7 +530,7 @@ const X_AXIS_TIME = {
     font: { size: 10 },
     callback: function (value) {
       if (value === TICK_NOV) return "Nov 2025";
-      if (value === TICK_LAST) return "Nov 2026";
+      if (value === TICK_LAST) return "Dec 2026";
       return "";
     },
   },
@@ -607,11 +620,13 @@ const Y_CFG_PRED = {
   axis: {
     type: "logarithmic",
     // Ratio is |β_AI|/|β_H|: above 1 = AI dominant, below 1 = humans
-    // dominant. Range covers all regions: middle values reach ~10
-    // (AI strongly dominant in middle), top tail values reach ~0.03
-    // (humans strongly dominant on the very best papers — gpt-5.4 is
-    // the extreme low end at 0.035).
-    min: 0.02, max: 50,
+    // dominant. Range covers all regions: middle values reach 56.5
+    // (GPT-6.3 Astra; the human coefficient is near zero there), top
+    // tail values reach ~0.03 (humans strongly dominant on the very
+    // best papers — gpt-5.4 is the extreme low end at 0.035).
+    // max was 50 until 2026-12-12, when GPT-6.3 Astra's middle-region
+    // ratio of 56.5 would have been above the plot.
+    min: 0.02, max: 100,
     afterFit: (scale) => { scale.width = 44; },
     afterBuildTicks: (scale) => {
       scale.ticks = [
